@@ -471,6 +471,20 @@ describe HtmlBeautifier do
     expect(described_class.beautify(source)).to eq(source)
   end
 
+  it "treats <main> as a block element" do
+    source = code <<~HTML
+      <section><main><p>Hello</p></main></section>
+    HTML
+    expected = code <<~HTML
+      <section>
+        <main>
+          <p>Hello</p>
+        </main>
+      </section>
+    HTML
+    expect(described_class.beautify(source)).to eq(expected)
+  end
+
   it "adds a single newline after block elements" do
     source = code <<~HTML
       <section><h1>Title</h1><p>Lorem <em>ipsum</em></p>
